@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог товаров</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Каталог товаров</h1>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="Поиск по названию">
+    <label>Категория <select id="category"><option value="">Все</option></select></label>
+    <label>Сортировка
+      <select id="sort">
+        <option value="">Без сортировки</option>
+        <option value="price-asc">Цена по возрастанию</option>
+        <option value="price-desc">Цена по убыванию</option>
+        <option value="rating-asc">Рейтинг по возрастанию</option>
+        <option value="rating-desc">Рейтинг по убыванию</option>
+      </select>
+    </label>
+    <label><input id="favOnly" type="checkbox"> Только избранное</label>
+    <button id="reset" type="button">Сбросить</button>
+  </div>
+
+  <div id="catStatus"></div>
+  <div id="list"></div>
+  <div id="status"></div>
+  <button id="loadMore" type="button" hidden>Загрузить ещё</button>
+
+  <h2>Добавить товар</h2>
+  <form id="addForm" novalidate>
+    <label>Название <input name="title"></label><small class="error" data-for="title"></small>
+    <label>Цена <input name="price" type="number" step="0.01"></label><small class="error" data-for="price"></small>
+    <label>Категория <select name="category"><option value="">Выберите категорию</option></select></label><small class="error" data-for="category"></small>
+    <label>Описание <textarea name="description" rows="3"></textarea></label><small class="error" data-for="description"></small>
+    <button type="submit">Добавить</button>
+    <p id="formStatus"></p>
+  </form>
+
+  <div id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button id="modalClose" type="button" aria-label="Закрыть">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>
